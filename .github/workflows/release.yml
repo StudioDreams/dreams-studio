@@ -16,5 +16,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete v1.0 --yes --cleanup-tag || true
-          gh release create v1.0 Liminal8.zip --title "Liminal 8 v1.0" --notes "Descarga Liminal 8 para Windows. Descomprime el zip y abre Liminal 8.exe. Para jugar online necesitas Steam abierto."
+          TAG=$(cat release/VERSION 2>/dev/null || echo v1.0)
+          gh release delete "$TAG" --yes --cleanup-tag || true
+          gh release create "$TAG" Liminal8.zip --latest --title "Liminal 8 $TAG" --notes "Descarga Liminal 8 para Windows. Descomprime el zip y abre Liminal 8.exe. Para jugar online necesitas Steam abierto."
